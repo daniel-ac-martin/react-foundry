@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@react-foundry/component-test-helpers": "workspace:*",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
