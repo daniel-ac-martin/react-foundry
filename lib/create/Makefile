@@ -1,6 +1,7 @@
 cp = cp -P --preserve=all
 version := $(shell jq -r '.version' '../../package.json')
 patch_package = sed -Ei 's/"@(react-foundry)\/([^"]+)": "workspace:.+"/"@\1\/\2": "$(version)"/'
+no_workspace_ranges = ! grep -rn --include='package.json' '"workspace:'
 strip_package = jq '{ scripts: .scripts, devDependencies: .devDependencies }'
 build_dir = ./build
 dist_dir = ./dist
@@ -120,10 +121,12 @@ $(build_dir)/package.docs.json: $(docs_source_dir)/package.json
 
 $(dist_dir)/skel.tar: $(skel_deps)
 	mkdir -p '$(@D)'
+	$(no_workspace_ranges) '$(target_dir)'
 	cd 'build/' && tar -cf '../$(@)' 'skel/'
 
 $(dist_dir)/skel-prototype.tar: $(build_dir)/skel-prototype/package.json $(build_dir)/skel-prototype/tsconfig.json
 	mkdir -p '$(@D)'
+	$(no_workspace_ranges) '$(build_dir)/skel-prototype'
 	cd 'build/' && tar -cf '../$(@)' 'skel-prototype/'
 
 $(docs_target_dir)/package.json: $(build_dir)/package.app.json $(build_dir)/package.docs.json
@@ -132,6 +135,11 @@ $(docs_target_dir)/package.json: $(build_dir)/package.app.json $(build_dir)/pack
 $(docs_target_dir)/%: $(docs_source_dir)/% $(docs_target_dir)/package.json
 	mkdir -p '$(@D)'
 	$(cp) '$(<)' '$(@D)'
+
+$(target_dir)/%/package.json: $(source_dir)/%/package.json
+	mkdir -p '$(@D)'
+	$(cp) '$(<)' '$(@D)'
+	$(patch_package) '$(@)'
 
 $(target_dir)/.github/workflows/change-assurance.yml: $(source_dir)/.github/workflows/change-assurance.yml
 	mkdir -p '$(@D)'
