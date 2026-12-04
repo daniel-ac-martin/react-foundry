@@ -27,7 +27,7 @@ sources := $(wildcard \
 	$(source_dir)/apps/storybook/package.json \
 	$(source_dir)/apps/storybook/README \
 	$(source_dir)/apps/storybook/tsconfig.json \
-	$(source_dir)/apps/storybook/vite.config.js \
+	$(source_dir)/apps/storybook/vite.config.ts \
 	$(source_dir)/apps/storybook/README \
 	$(source_dir)/apps/storybook/src/app.scss \
 	$(source_dir)/apps/storybook/src/decorators.tsx \
