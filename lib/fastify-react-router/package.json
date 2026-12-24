@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@fastify/middie": "^9.4.0",
-    "@fastify/static": "^10.1.12",
+    "@fastify/static": "^11.0.0",
     "@react-foundry/react-router-context": "workspace:^",
     "@react-router/node": "^8.5.5",
     "fastify-plugin": "^6.0.1"
