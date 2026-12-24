@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [ '18', '20', '22' ]
+        node: [ '22', '24', '26' ]
     steps:
 
       - name: Check out repository
@@ -20,6 +20,8 @@ jobs:
 
       - name: Run unit tests
         uses: ./.github/actions/test-code
+        with:
+          node: ${{ matrix.node }}
 
   build-app:
     name: Build application
@@ -34,7 +36,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
         with:
-          node: 22
+          node: 24
 
       - name: Build
         uses: ./.github/actions/build-app
@@ -63,7 +65,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
         with:
-          node: 22
+          node: 24
 
       - name: Download build directory
         uses: actions/download-artifact@v8
@@ -77,4 +79,4 @@ jobs:
           browser: ${{ matrix.browser }}
           cypress-project-id: ${{ secrets.CYPRESS_PROJECT_ID }}
           cypress-record-key: ${{ secrets.CYPRESS_RECORD_KEY }}
-          node: ${{ matrix.node }}
+          node: 24
