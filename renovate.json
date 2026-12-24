@@ -3,6 +3,20 @@
     "config:recommended"
   ],
   "minimumReleaseAge": "2 days",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Dependencies in the generators' package.json templates; ranges are matched without their '^' because custom managers ignore rangeStrategy",
+      "managerFilePatterns": [
+        "lib/*/skel/*/package.json.hbs"
+      ],
+      "matchStrings": [
+        "\"(?<depName>[^\"\\s]+)\": \"[~^]?(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
+    }
+  ],
   "packageRules": [
     {
       "matchDatasources": [
@@ -116,6 +130,16 @@
       "matchPackageNames": [
         "zaproxy/**"
       ]
+    },
+    {
+      "description": ".npm/version.sh updates our own packages in the generators",
+      "matchFileNames": [
+        "lib/*/skel/*/package.json.hbs"
+      ],
+      "matchPackageNames": [
+        "@react-foundry/**"
+      ],
+      "enabled": false
     }
   ],
   "rangeStrategy": "bump",
