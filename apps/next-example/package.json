@@ -9,7 +9,7 @@
     "start": "next start",
     "test": "npm run test:unit",
     "test:ci": "npm test && npm run test:functional:ci",
-    "test:functional": "cypress run ${CYPRESS_PROJECT_ID:+--record ${CYPRESS_FLAGS}}",
+    "test:functional": "cypress run ${CYPRESS_FLAGS}",
     "test:functional:ci": "start-server-and-test 'start' 'http-get://localhost:3000/' test:functional",
     "test:unit": "jest --passWithNoTests",
     "clean": "rm -rf dist/ .next/"
@@ -17,18 +17,18 @@
   "dependencies": {
     "@react-foundry/router": "workspace:*",
     "@react-foundry/simple-components": "workspace:*",
-    "next": "16.4.5",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "cypress": "16.2.1",
+    "cypress": "16.6.0",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
-    "sass-embedded": "1.107.1",
+    "sass-embedded": "2.2.0",
     "start-server-and-test": "3.0.13",
     "ts-jest": "29.4.15",
     "typescript": "6.0.3"

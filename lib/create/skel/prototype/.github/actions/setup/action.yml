@@ -4,7 +4,7 @@ inputs:
   node:
     description: The version of Node.js to use.
     required: false
-    default: 22
+    default: 24
 runs:
   using: composite
   steps:
@@ -18,7 +18,7 @@ runs:
     - name: Cache Cypress.io
       uses: actions/cache@v6
       env:
-        cache-hash: ${{ hashFiles('pnpm-lock.yaml') }}
+        cache-hash: ${{ hashFiles('package-lock.json') }}
       with:
         path: '~/.cache/Cypress'
         key: cypress-os_${{ runner.os }}-lock_${{ env.cache-hash }}

@@ -40,27 +40,27 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
-    "@fastify/middie": "^9.3.6",
-    "@fastify/static": "^10.1.10",
+    "@fastify/middie": "^9.4.0",
+    "@fastify/static": "^11.0.0",
     "@react-foundry/react-router-context": "workspace:^",
-    "@react-router/node": "^8.5.1",
+    "@react-router/node": "^8.5.5",
     "fastify-plugin": "^6.0.1"
   },
   "devDependencies": {
     "@react-foundry/fastify-auth": "workspace:*",
     "@react-foundry/fastify-harden": "workspace:*",
-    "fastify": "5.12.8",
+    "fastify": "5.12.10",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
-    "react-router": "8.5.1",
-    "rollup": "4.67.5",
+    "react-router": "8.5.5",
+    "rollup": "5.1.0",
     "ts-jest": "29.4.15",
     "typescript": "6.0.3",
-    "vite": "8.3.6"
+    "vite": "8.4.5"
   },
   "peerDependencies": {
-    "react-router": "^8.5.1",
-    "vite": "^8.3.6"
+    "react-router": "^8.5.5",
+    "vite": "^8.4.5"
   },
   "peerDependenciesMeta": {
     "vite": {

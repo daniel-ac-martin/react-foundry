@@ -1,4 +1,4 @@
-FROM node:24.22.2-alpine
+FROM node:26.15.1-alpine
 
 RUN apk add --no-cache ca-certificates \
  && apk upgrade --no-cache \

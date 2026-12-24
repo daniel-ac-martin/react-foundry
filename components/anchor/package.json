@@ -47,7 +47,7 @@
   },
   "peerDependencies": {
     "@react-foundry/docs-components": "^0.7.1",
-    "@storybook/addon-docs": "^10.6.6",
+    "@storybook/addon-docs": "^11.0.7",
     "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@react-foundry/component-test-helpers": "workspace:*",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.4",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "ts-jest": "29.4.15",
