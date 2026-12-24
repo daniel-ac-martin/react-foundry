@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import mdx from '@mdx-js/rollup'
+import { storySource } from '@react-foundry/docs-components/vite';
 import html from '@react-foundry/vite-html-react';
 import { reactRouter } from '@react-router/dev/vite';
-import { vite as csf } from '@storybook/csf-plugin';
 import reactDocgenTypescript from '@joshwooding/vite-plugin-react-docgen-typescript';
 
 export default defineConfig({
@@ -16,10 +16,10 @@ export default defineConfig({
         '../../components/*/src/**/*.ts*'
       ]
     }),
-    csf(),
     html(),
     mdx(),
-    reactRouter()
+    reactRouter(),
+    storySource()
   ],
   resolve: {
     alias: {
