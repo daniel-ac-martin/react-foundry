@@ -1,11 +1,12 @@
-import { FC, createElement as h } from 'react';
+import { FC, ReactNode, createElement as h } from 'react';
 import { StandardProps, classBuilder } from '@react-foundry/component-helpers';
 
 import '../assets/{{{properCase name}}}.scss';
 
 export type {{{properCase name}}}Props = StandardProps & {
+  children?: ReactNode | undefined
   /** Description for the 'heading' prop */
-  heading?: string
+  heading?: string | undefined
 };
 
 export const {{{properCase name}}}: FC<{{{properCase name}}}Props> = ({

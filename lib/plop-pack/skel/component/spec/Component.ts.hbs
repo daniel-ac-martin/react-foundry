@@ -11,18 +11,21 @@ describe('{{{properCase name}}}', () => {
       render(h({{{properCase name}}}, minimalProps));
     });
 
-    it('renders an element', async () => expect(screen.getByRole('generic')).toBeInTheDocument());
+    it('renders the default heading', async () => expect(screen.getByRole('heading')).toHaveTextContent('{{{name}}}'));
   });
 
   describe('when given all valid props', () => {
     const props = {
-      ...minimalProps
+      ...minimalProps,
+      children: 'My content',
+      heading: 'My heading'
     };
 
     beforeEach(async () => {
       render(h({{{properCase name}}}, props));
     });
 
-    it('renders an element', async () => expect(screen.getByRole('generic')).toBeInTheDocument());
+    it('renders the heading', async () => expect(screen.getByRole('heading')).toHaveTextContent('My heading'));
+    it('renders the children', async () => expect(screen.getByText('My content')).toBeInTheDocument());
   });
 });
