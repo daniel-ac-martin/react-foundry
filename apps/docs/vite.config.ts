@@ -5,17 +5,25 @@ import html from '@react-foundry/vite-html-react';
 import { reactRouter } from '@react-router/dev/vite';
 import reactDocgenTypescript from '@joshwooding/vite-plugin-react-docgen-typescript';
 
+const docgen = {
+  ...reactDocgenTypescript({
+    compilerOptions: {},
+    include: [
+      '../../components/*/src/**/*.ts*'
+    ]
+  }),
+  // These shut the plugin down for good when a build ends, but React Router uses
+  // the same instance to build the client and then the server.
+  buildEnd: undefined,
+  closeBundle: undefined
+};
+
 export default defineConfig({
   build: {
     minify: false // Needed to get proper JSX snippets (only useful for docs)
   },
   plugins: [
-    reactDocgenTypescript({
-      compilerOptions: {},
-      include: [
-        '../../components/*/src/**/*.ts*'
-      ]
-    }),
+    docgen,
     html(),
     mdx(),
     reactRouter(),
