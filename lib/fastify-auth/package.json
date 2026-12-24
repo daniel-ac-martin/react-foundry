@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@fastify/error": "^4.3.0",
-    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/rate-limit": "^11.3.1",
     "@react-foundry/fastify-session": "workspace:^",
     "fastify-plugin": "^6.0.1",
     "jose": "^6.3.1",
