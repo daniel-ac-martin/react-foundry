@@ -2,7 +2,7 @@ cp = cp -P --preserve=all
 version := $(shell jq -r '.version' '../../package.json')
 patch_package = sed -Ei 's/"@(react-foundry)\/([^"]+)": "workspace:.+"/"@\1\/\2": "$(version)"/'
 no_workspace_ranges = ! grep -rn --include='package.json' '"workspace:'
-strip_package = jq '{ scripts: .scripts, devDependencies: .devDependencies }'
+strip_package = jq '{ scripts: .scripts, dependencies: .dependencies, devDependencies: .devDependencies }'
 build_dir = ./build
 dist_dir = ./dist
 source_dir = ../..
@@ -54,15 +54,17 @@ docs_target_dir = $(target_dir)/apps/docs
 docs_sources := $(wildcard \
 	$(docs_source_dir)/src/app/root.tsx \
 	$(docs_source_dir)/src/app/routes/components.tsx \
-	$(docs_source_dir)/src/app/routes/components.$id.tsx \
+	$(docs_source_dir)/src/app/routes/components.$$id.tsx \
 	$(docs_source_dir)/src/app/routes/components._index.tsx \
 	$(docs_source_dir)/src/app/routes/contributing.tsx \
 	$(docs_source_dir)/src/app/routes/get-started.tsx \
+	$(docs_source_dir)/src/app/routes/sitemap.tsx \
 	$(docs_source_dir)/src/app/routes/styles.tsx \
-	$(docs_source_dir)/src/app/routes/styles.$id.tsx \
+	$(docs_source_dir)/src/app/routes/styles.$$id.tsx \
 	$(docs_source_dir)/src/app/routes/styles._index.tsx \
 	$(docs_source_dir)/src/app/routes/working-on-your-project.tsx \
 	$(docs_source_dir)/src/app/routes/_index.tsx \
+	$(docs_source_dir)/src/app/stories.ts \
 	$(docs_source_dir)/vite.config.ts \
 )
 ci_deps = $(patsubst $(source_dir)/%,$(target_dir)/%,$(ci_sources))
@@ -115,7 +117,7 @@ $(build_dir)/package.app.json: $(build_dir)/skel-prototype/package.json $(docs_s
 
 $(build_dir)/package.docs.json: $(docs_source_dir)/package.json
 	mkdir -p '$(@D)'
-	jq '{ devDependencies: .devDependencies }' '$(<)' > '$(@)'
+	jq '{ dependencies: .dependencies, peerDependencies: .peerDependencies, devDependencies: .devDependencies }' '$(<)' > '$(@)'
 	$(patch_package) '$(@)'
 
 $(dist_dir)/skel.tar: $(skel_deps)
