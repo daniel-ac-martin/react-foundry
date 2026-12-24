@@ -5,7 +5,8 @@
   "type": "module",
   "main": "src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./vite": "./src/vite.ts"
   },
   "publishConfig": {
     "main": "dist/index.js",
@@ -16,6 +17,11 @@
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js",
         "default": "./dist/index.js"
+      },
+      "./vite": {
+        "types": "./dist/vite.d.ts",
+        "import": "./dist/vite.js",
+        "default": "./dist/vite.js"
       }
     }
   },
@@ -53,9 +59,16 @@
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "ts-jest": "29.4.15",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vite": "8.4.5"
   },
   "peerDependencies": {
-    "react": "^19.3.1"
+    "react": "^19.3.1",
+    "vite": "^8.4.5"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
   }
 }

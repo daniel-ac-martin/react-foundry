@@ -51,7 +51,6 @@
     "@react-foundry/app-plop-pack": "workspace:*",
     "@react-foundry/vite-html-react": "workspace:*",
     "@react-router/dev": "8.5.5",
-    "@storybook/csf-plugin": "10.5.10",
     "@types/mdx": "2.0.14",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",

@@ -23,6 +23,24 @@ import docsComponents from '@react-foundry/docs-components';
 ```
 
 
+### Showing the source of stories
+
+`Canvas` shows the code of a story by regenerating it from the rendered
+elements. It cannot do that for stories with functions in their props, so it
+needs their original source. Add our Vite plugin to provide it:
+
+```js
+import { defineConfig } from 'vite';
+import { storySource } from '@react-foundry/docs-components/vite';
+
+export default defineConfig({
+  plugins: [
+    storySource()
+  ]
+});
+```
+
+
 Working on this package
 -----------------------
 
