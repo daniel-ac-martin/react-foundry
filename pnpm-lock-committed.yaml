@@ -876,8 +876,8 @@ importers:
   lib/fastify-react-router:
     dependencies:
       '@fastify/middie':
-        specifier: ^9.4.0
-        version: 9.4.0
+        specifier: ^9.4.1
+        version: 9.4.1
       '@fastify/static':
         specifier: ^11.0.0
         version: 11.0.0
@@ -2198,8 +2198,8 @@ packages:
   '@fastify/merge-json-schemas@0.2.1':
     resolution: {integrity: sha512-OA3KGBCy6KtIvLf8DINC5880o5iBlDX4SxzLQS8HorJAbqluzLRn80UXU0bxZn7UOFhFgpRJDasfwn9nG4FG4A==}
 
-  '@fastify/middie@9.4.0':
-    resolution: {integrity: sha512-Usy7s1kd2PtJe6PNRa54uGomdOkZY6CJH0j9BMy6KfmPZ/+On7JBVSw2xYdOuKYKp9RPBTCmKHiiWxlVi83ENg==}
+  '@fastify/middie@9.4.1':
+    resolution: {integrity: sha512-ZxzCKCUaLaCSnL6GrwuVGpmoW1gUj3+aDi5OHhLkk8MgG7LPUSUpk6nLhYS3FbAC0+J9Aw4lgxYfianC9p5XCg==}
 
   '@fastify/proxy-addr@5.1.0':
     resolution: {integrity: sha512-INS+6gh91cLUjB+PVHfu1UqcB76Sqtpyp7bnL+FYojhjygvOPA9ctiD/JDKsyD9Xgu4hUhCSJBPig/w7duNajw==}
@@ -8437,9 +8437,9 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@fastify/middie@9.4.0':
+  '@fastify/middie@9.4.1':
     dependencies:
-      '@fastify/error': 4.2.1
+      '@fastify/error': 5.0.0
       fastify-plugin: 6.0.1
       find-my-way: 9.10.0
       path-to-regexp: 9.0.1
