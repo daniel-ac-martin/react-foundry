@@ -149,8 +149,8 @@ importers:
         specifier: 1.5.0
         version: 1.5.0
       cypress:
-        specifier: 16.6.0
-        version: 16.6.0
+        specifier: 16.7.0
+        version: 16.7.0
       jest:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)
@@ -201,8 +201,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
       cypress:
-        specifier: 16.6.0
-        version: 16.6.0
+        specifier: 16.7.0
+        version: 16.7.0
       jest:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)
@@ -265,8 +265,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
       cypress:
-        specifier: 16.6.0
-        version: 16.6.0
+        specifier: 16.7.0
+        version: 16.7.0
       jest:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)
@@ -417,8 +417,8 @@ importers:
         specifier: 1.5.0
         version: 1.5.0
       cypress:
-        specifier: 16.6.0
-        version: 16.6.0
+        specifier: 16.7.0
+        version: 16.7.0
       jest:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)
@@ -4491,8 +4491,8 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
-  cypress@16.6.0:
-    resolution: {integrity: sha512-a/abeiS3Knz+V7WJU7pXGfgBoQTOP2T2Syq0y5pFStHZ7a92ojE0xw9v1L8fXCnUuPEsv+Hb300HRDPjizDKXw==}
+  cypress@16.7.0:
+    resolution: {integrity: sha512-GB/Zt4xxoQgnM5ha0nKusIQe8wZavYBY/KWxpaqiqP9TR5z/QcfgyTf4Vi6JXBdxy0Awhp4rciqPIlNdI0M+Dg==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -10401,7 +10401,7 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cypress@16.6.0:
+  cypress@16.7.0:
     dependencies:
       '@cypress/request': 4.0.0
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
