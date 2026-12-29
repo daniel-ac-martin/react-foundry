@@ -49,10 +49,10 @@
     "prismjs": "^1.30.0",
     "prismjs-github": "^1.0.0",
     "react-element-to-jsx-string": "^18.0.0",
-    "storybook": "^11.0.7"
+    "storybook": "^11.1.0"
   },
   "devDependencies": {
-    "@storybook/react": "11.0.7",
+    "@storybook/react": "11.1.0",
     "@types/prismjs": "1.26.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
